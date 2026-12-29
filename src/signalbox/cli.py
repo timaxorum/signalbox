@@ -24,7 +24,7 @@ ACT_COMMANDS = frozenset({
 
 COMMANDS = ACT_COMMANDS | {
     "primitive", "check-plan", "agent", "dispatch", "emit", "dashboard", "paths",
-    "topology-diagram", "watch", "why",
+    "topology-diagram", "watch", "why", "quick",
 }
 
 
@@ -52,6 +52,11 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
     command, rest = argv[0], argv[1:]
+
+    if command == "quick":
+        from signalbox import quick
+
+        return quick.main(rest)
 
     if command == "primitive":
         return _primitive(rest)
